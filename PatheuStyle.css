@@ -758,15 +758,19 @@ body {
 
   /* Correzione layout titolo ritardo su smartphone */
   .delay-headline {
-    height: 4.5em;
+    height: 80px;          /* Dà spazio verticale al testo su più righe */
+    margin-bottom: 30px;    /* Stacca e spinge verso il basso la scheda +5 min */
     width: 100%;
-    margin-bottom: 24px;
   }
 
   .delay-headline__line {
+    top: 0;                /* Posiziona il testo in cima alla sua area */
     left: 0;
-    top: -200px;
+    right: 0;
+    bottom: auto;
     width: 100%;
-    font-size: 22px;
+    font-size: 20px;       /* Mantiene la frase in 2 righe composte */
+    line-height: 1.3;
   }
+
 }
