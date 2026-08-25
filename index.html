@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patheu — Your journey. Under control.</title>
+<meta name="description" content="Patheu is a pre-launch concept for an intelligent companion for complex European rail journeys — from delay to connection risk to finding your platform. Experience the journey.">
+
+<link rel="stylesheet" href="PatheuStyle.css">
+</head>
+<body>
+
+<!-- Rail-line scroll progress, doubles as the page's persistent motif -->
+<div class="progress-rail" aria-hidden="true"><span class="progress-rail__fill" id="progressFill"></span></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="#top" class="nav__logo" aria-label="Patheu — back to top">
+      <span class="nav__logo-mark" aria-hidden="true"></span> Patheu
+    </a>
+    <span class="nav__label">Pre-launch concept</span>
+    <a href="#final-cta" class="btn btn--small btn--primary">Share your feedback</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- =====================================================================
+     SECTION 1 — HERO
+===================================================================== -->
+<section class="hero" id="hero" aria-label="Introduction">
+  <svg class="hero__map" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <path id="heroRoute" class="hero__route" d="M120,430 C 260,470 300,380 400,360 S 560,260 620,210 S 780,140 860,90" />
+    <circle class="hero__city-dot" cx="120" cy="430" r="4"></circle>
+    <circle class="hero__city-dot" cx="400" cy="360" r="4"></circle>
+    <circle class="hero__city-dot" cx="620" cy="210" r="4"></circle>
+    <circle class="hero__city-dot" cx="860" cy="90" r="4"></circle>
+    <text class="hero__city-label" x="120" y="452">BOLOGNA</text>
+    <text class="hero__city-label" x="400" y="382">MILAN</text>
+    <text class="hero__city-label" x="620" y="232">MÜNCHEN</text>
+    <text class="hero__city-label" x="860" y="112">HAMBURG</text>
+  </svg>
+
+  <div class="hero__content">
+    <p class="eyebrow">Patheu · Pre-launch concept</p>
+    <h1 class="hero__headline">Your journey.<br>Under control.</h1>
+    <p class="hero__sub">The intelligent companion for complex European rail journeys.</p>
+    <a href="#journey" class="btn btn--primary hero__cta">Explore the journey</a>
+  </div>
+
+  <a href="#journey" class="hero__scrollcue" aria-label="Scroll to begin">
+    <span>Scroll to begin</span>
+    <span class="hero__scrollcue-line" aria-hidden="true"></span>
+  </a>
+</section>
+
+<!-- =====================================================================
+     SECTION 2 — THE JOURNEY (scroll-driven)
+===================================================================== -->
+<section class="scrolly" id="journey" data-scrolly aria-label="The journey begins">
+  <div class="scrolly__stage">
+    <p class="eyebrow eyebrow--onDark scrolly__kicker">The journey begins</p>
+
+    <svg class="journey-map" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <path class="journey-map__ghost" d="M90,460 C 240,500 300,400 420,380 S 600,270 660,220 S 820,150 900,80" />
+      <path id="journeyPath" class="journey-map__path" d="M90,460 C 240,500 300,400 420,380 S 600,270 660,220 S 820,150 900,80" />
+      <g id="journeyStops">
+        <circle class="journey-map__stop" data-stop="0" cx="90" cy="460" r="5"></circle>
+        <circle class="journey-map__stop" data-stop="1" cx="420" cy="380" r="5"></circle>
+        <circle class="journey-map__stop" data-stop="2" cx="660" cy="220" r="5"></circle>
+        <circle class="journey-map__stop" data-stop="3" cx="900" cy="80" r="5"></circle>
+      </g>
+      <g id="journeyTrain" class="journey-map__train">
+        <circle r="9"></circle>
+      </g>
+    </svg>
+
+    <div class="journey-panels" id="journeyPanels">
+      <article class="journey-panel" data-stop="0">
+        <p class="journey-panel__city">Bologna Centrale</p>
+        <div class="journey-panel__row"><span>Departs</span><span>08:45</span></div>
+        <div class="journey-panel__row"><span>Operator</span><span>Trenitalia · EC 84</span></div>
+        <div class="journey-panel__row"><span>Status</span><span class="is-ok">On time</span></div>
+      </article>
+      <article class="journey-panel" data-stop="1">
+        <p class="journey-panel__city">Milano Centrale</p>
+        <div class="journey-panel__row"><span>Arrives</span><span>10:32</span></div>
+        <div class="journey-panel__row"><span>Departs</span><span>10:47</span></div>
+        <div class="journey-panel__row"><span>Status</span><span class="is-ok">On time</span></div>
+      </article>
+      <article class="journey-panel" data-stop="2">
+        <p class="journey-panel__city">München Hbf</p>
+        <div class="journey-panel__row"><span>Arrives</span><span>14:22</span></div>
+        <div class="journey-panel__row"><span>Operator</span><span>ÖBB · EC 84</span></div>
+        <div class="journey-panel__row"><span>Status</span><span class="is-ok">On time</span></div>
+      </article>
+      <article class="journey-panel" data-stop="3">
+        <p class="journey-panel__city">Hamburg Hbf</p>
+        <div class="journey-panel__row"><span>Arrives</span><span>18:55</span></div>
+        <div class="journey-panel__row"><span>Operator</span><span>DB · ICE 100</span></div>
+        <div class="journey-panel__row"><span>Status</span><span class="is-ok">On time</span></div>
+      </article>
+    </div>
+    <p class="scrolly__tag">Example journey, for illustration only.</p>
+  </div>
+</section>
+
+<!-- =====================================================================
+     SECTION 3 — THE DELAY (scroll-driven)
+===================================================================== -->
+<section class="scrolly scrolly--delay" id="delay" data-scrolly aria-label="A delay develops">
+  <div class="scrolly__stage">
+    <div class="delay-headline">
+      <h2 class="delay-headline__line delay-headline__line--a">A delay is just a delay.</h2>
+      <h2 class="delay-headline__line delay-headline__line--b">Until it changes your journey.</h2>
+    </div>
+
+    <div class="delay-card">
+      <p class="delay-card__label">EC 84 → München Hbf</p>
+      <p class="delay-card__delta" id="delayDelta">+0<span>min</span></p>
+      <div class="delay-card__status" id="delayStatus" data-state="safe">
+        <span class="delay-card__status-dot" aria-hidden="true"></span>
+        <span id="delayStatusText">SAFE</span>
+      </div>
+      <div class="delay-card__meter"><span id="delayMeterFill" class="delay-card__meter-fill"></span></div>
+    </div>
+    <p class="scrolly__tag">Simulated example.</p>
+  </div>
+</section>
+
+<!-- =====================================================================
+     SECTION 4 — CONNECTION GUARDIAN (product reveal)
+===================================================================== -->
+<section class="guardian" id="guardian" aria-label="Connection Guardian">
+  <div class="guardian__inner reveal">
+    <div class="guardian__panel">
+      <p class="guardian__panel-place">München Hbf</p>
+      <div class="guardian__panel-row"><span>Arrival</span><span class="mono">14:25</span></div>
+      <div class="guardian__panel-row"><span>Next train</span><span class="mono">14:35</span></div>
+      <div class="guardian__panel-row"><span>Platform</span><span class="mono">18</span></div>
+      <div class="guardian__panel-row"><span>Walking time</span><span class="mono">6 min</span></div>
+      <div class="guardian__panel-status">
+        <span class="guardian__panel-dot" aria-hidden="true"></span> CONNECTION AT RISK
+      </div>
+      <p class="guardian__panel-tag">Illustrative example — not live data</p>
+    </div>
+
+    <p class="eyebrow eyebrow--onDark eyebrow--center">Connection Guardian</p>
+    <h2 class="guardian__headline">Patheu doesn't just show delays.<br>It understands what they mean.</h2>
+  </div>
+
+  <div class="feedback reveal" data-feedback data-analytics-id="guardian">
+    <p class="feedback__question">Would this alert be useful on a real journey?</p>
+    <div class="feedback__options" role="group" aria-label="Feedback on Connection Guardian">
+      <button type="button" data-value="yes">Yes</button>
+      <button type="button" data-value="maybe">Maybe</button>
+      <button type="button" data-value="not-sure">Not sure</button>
+    </div>
+    <p class="feedback__thanks" hidden>Thanks for helping shape Patheu.</p>
+  </div>
+</section>
+
+<!-- =====================================================================
+     SECTION 5 — ENTER THE STATION (cinematic zoom)
+===================================================================== -->
+<section class="enter-station" id="enter-station" aria-label="Entering the station">
+  <div class="enter-station__zoom reveal">
+    <p class="eyebrow eyebrow--onDark eyebrow--center">Arriving now</p>
+    <h2 class="enter-station__title">MÜNCHEN HBF</h2>
+  </div>
+
+  <div class="board reveal">
+    <p class="board__caption">Departure board — illustrative example, not live data</p>
+    <ul class="board__list">
+      <li class="board__row board__row--active">
+        <span class="mono">14:31</span><span>ICE 100</span><span>Hamburg</span><span class="mono">Platform 18</span>
+      </li>
+      <li class="board__row">
+        <span class="mono">14:38</span><span>EC 216</span><span>Wien</span><span class="mono">Platform 7</span>
+      </li>
+      <li class="board__row">
+        <span class="mono">14:44</span><span>RJ 60</span><span>Zürich</span><span class="mono">Platform 22</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- =====================================================================
+     SECTION 6 — STATION MODE (scroll-driven)
+===================================================================== -->
+<section class="scrolly scrolly--station" id="station-mode" data-scrolly aria-label="Station Mode">
+  <div class="scrolly__stage">
+    <div class="station-copy">
+      <p class="eyebrow eyebrow--onDark">Station Mode</p>
+      <h2>Knowing your platform isn't enough.<br>You need to know how to get there.</h2>
+      <p class="station-copy__line">I don't just tell you where your train is. I help you get to it.</p>
+      <p class="station-copy__tag">Concept — indoor station navigation is a future capability, illustrated here as a mockup.</p>
+    </div>
+
+    <svg class="station-map" viewBox="0 0 360 320" aria-hidden="true">
+      <!-- YOU → Corridor → Stairs → Hall → Platform 18 -->
+      <path id="stationPath" class="station-map__path" d="M40,280 L165,280 L165,195 L255,150 L300,90" />
+
+      <circle class="station-map__you" cx="40" cy="280" r="7"></circle>
+      <text class="station-map__label" x="18" y="302">YOU</text>
+
+      <text class="station-map__waypoint" id="wpCorridor" x="70" y="270">CORRIDOR</text>
+      <text class="station-map__waypoint" id="wpStairs" x="172" y="240">STAIRS</text>
+      <text class="station-map__waypoint" id="wpHall" x="205" y="145">HALL</text>
+
+      <rect class="station-map__platform" x="262" y="58" width="86" height="28" rx="4"></rect>
+      <text class="station-map__platform-label" x="305" y="76">PLATFORM 18</text>
+    </svg>
+
+    <p class="station-legend">Corridor · Stairs · Hall · You · Platform 18</p>
+    <p class="station-walk" id="stationWalk"><span id="stationWalkNum">6</span> MIN WALK</p>
+    <p class="station-final" id="stationFinal" hidden>PLATFORM 18 — TRAIN DEPARTING SOON</p>
+  </div>
+</section>
+
+<div class="feedback reveal" data-feedback data-analytics-id="station">
+  <p class="feedback__question">Would this help you in a real station?</p>
+  <div class="feedback__options" role="group" aria-label="Feedback on Station Mode">
+    <button type="button" data-value="yes">Yes</button>
+    <button type="button" data-value="maybe">Maybe</button>
+    <button type="button" data-value="not-sure">Not sure</button>
+  </div>
+  <p class="feedback__thanks" hidden>Thanks for helping shape Patheu.</p>
+</div>
+
+<!-- =====================================================================
+     SECTION 7 — CONNECTION SAVED
+===================================================================== -->
+<section class="saved" id="connection-saved" aria-label="Connection saved">
+  <div class="saved__inner reveal">
+    <ol class="saved__timeline">
+      <li><span class="mono">14:25</span> Arrived</li>
+      <li><span class="mono">14:26</span> You are here</li>
+      <li><span class="mono">14:29</span> Platform 18</li>
+      <li><span class="mono">14:31</span> ICE 100 departed</li>
+    </ol>
+    <p class="saved__banner"><span aria-hidden="true">✓</span> Connection secured</p>
+  </div>
+</section>
+
+<!-- =====================================================================
+     SECTION 8 — WHAT IS PATHEU
+===================================================================== -->
+<section class="what" id="what-is" aria-label="What is Patheu">
+  <div class="what__inner reveal">
+    <p class="eyebrow eyebrow--center">What is Patheu</p>
+    <h2 class="what__headline">More than a timetable.</h2>
+    <p class="what__body">Patheu brings together fragmented railway information and transforms it into one clear, intelligent journey experience.</p>
+
+    <div class="what__grid">
+      <div class="what__col">
+        <p class="what__col-index">SEE</p>
+        <p>Monitor your journey.</p>
+      </div>
+      <div class="what__col">
+        <p class="what__col-index">UNDERSTAND</p>
+        <p>Interpret what changes mean.</p>
+      </div>
+      <div class="what__col">
+        <p class="what__col-index">ACT</p>
+        <p>Know what to do next.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     SECTION 9 — FEATURES
+===================================================================== -->
+<section class="features" id="features" aria-label="Features">
+  <div class="features__inner">
+    <p class="eyebrow eyebrow--center reveal">Core concept</p>
+    <ul class="features__list">
+      <li class="reveal">My Journey</li>
+      <li class="reveal">Live Train Tracking</li>
+      <li class="reveal">Connection Guardian</li>
+      <li class="reveal">Station Mode</li>
+      <li class="reveal">Disruption Assistant</li>
+    </ul>
+
+    <div class="features__divider reveal"><span>Future concepts</span></div>
+
+    <ul class="features__future">
+      <li class="reveal">Travel Timeline</li>
+      <li class="reveal">Smart Rerouting</li>
+      <li class="reveal">AI Travel Assistant</li>
+    </ul>
+  </div>
+</section>
+
+<!-- =====================================================================
+     SECTION 9.5 — THE NAME
+===================================================================== -->
+<section class="name-story" id="name-story" aria-label="The meaning of Patheu">
+  <div class="name-story__inner reveal">
+    <p class="name-story__formula"><span>PATH</span><span class="name-story__plus">+</span><span>EU</span></p>
+    <p class="name-story__lead">A path through Europe.</p>
+    <p class="name-story__sub">A quieter echo, too — the Greek <em>pathos</em>: the idea that a journey is never just distance covered, but something encountered along the way.</p>
+  </div>
+</section>
+
+<!-- =====================================================================
+     SECTION 10 — ABOUT
+===================================================================== -->
+<section class="about" id="about" aria-label="About the project">
+  <div class="about__inner reveal">
+    <p class="eyebrow">Why I'm building Patheu</p>
+    <p class="about__text">Patheu is an independent project, inspired by a passion for European rail travel and technology.</p>
+    <p class="about__text">It's being developed gradually, alongside university studies, with the honest goal of finding out whether it can become something genuinely useful for travellers.</p>
+  </div>
+</section>
+
+<!-- =====================================================================
+     SECTION 11 — FINAL CTA / VALIDATION
+     No email, no account — a single interest signal instead.
+===================================================================== -->
+<section class="final-cta" id="final-cta" aria-label="Would Patheu help you?">
+  <div class="final-cta__inner reveal">
+    <h2 class="final-cta__headline">Would Patheu help you?</h2>
+    <p class="final-cta__sub">You've just experienced the journey.<br>Now tell me what you think.</p>
+
+    <div class="final-cta__options" id="finalCtaOptions" role="group" aria-label="Would Patheu help you?">
+      <button type="button" class="btn btn--primary" data-value="yes">Yes, absolutely</button>
+      <button type="button" class="btn btn--ghost" data-value="maybe">Maybe</button>
+      <button type="button" class="btn btn--ghost" data-value="not-for-me">Not for me</button>
+    </div>
+
+    <div class="final-cta__thanks" id="finalCtaThanks" hidden role="status" aria-live="polite">
+      <p class="final-cta__thanks-title">Thank you for helping shape Patheu.</p>
+      <p class="final-cta__thanks-sub">Patheu is an early-stage independent project.</p>
+    </div>
+
+    <p class="final-cta__disclaimer">This response isn't tied to your identity — it's a single, anonymous signal used only to gauge interest.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <p class="footer__brand"><span class="nav__logo-mark" aria-hidden="true"></span> Patheu</p>
+  <p>An independent, early-stage project.</p>
+  <p>Not affiliated with any rail operator.</p>
+  <nav class="footer__links" aria-label="Footer">
+    <a href="privacy.html">Privacy</a>
+  </nav>
+  <p class="footer__copy">© 2026 Patheu</p>
+</footer>
+
+<script src="PatheuScript.js"></script>
+</body>
+</html>

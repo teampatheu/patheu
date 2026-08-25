@@ -1,0 +1,758 @@
+/* ===================================================================
+   PATHEU — DESIGN TOKENS
+   A dark, editorial, cinematic identity. One accent — electric mint/cyan —
+   carries the whole site. Status colors (safe/tight/risk) are kept
+   deliberately separate from the brand accent so they always read
+   as system signals, not decoration.
+   =================================================================== */
+:root {
+  --bg: #0A0C10;
+  --bg-raised: #10131A;
+  --bg-panel: #151922;
+  --border: #232833;
+  --border-soft: #1A1E27;
+  --text: #F3F4F1;
+  --text-secondary: #8B92A0;
+  --text-tertiary: #565D6B;
+
+  --accent: #1FA6A1;        /* electric mint/cyan — movement, system, positive */
+  --accent-dim: rgba(31,166,161,0.14);
+  --accent-line: rgba(31,166,161,0.35);
+
+  --safe: #3FBE7A;
+  --safe-bg: rgba(63,190,122,0.12);
+  --tight: #E3A63F;
+  --tight-bg: rgba(227,166,63,0.12);
+  --risk: #E2544F;
+  --risk-bg: rgba(226,84,79,0.14);
+
+  /* No external font requests — system stack only, so the page
+     works fully offline and on any static host with no dependencies. */
+  --font-display: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+
+  --container-w: 1160px;
+  --radius-s: 6px;
+  --radius-m: 14px;
+  --radius-l: 22px;
+  --ease: cubic-bezier(.4,0,.2,1);
+  --ease-out: cubic-bezier(.16,1,.3,1);
+}
+
+/* ===================================================================
+   RESET
+   =================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+body, h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+svg { display: block; max-width: 100%; }
+button, input { font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+.mono { font-family: var(--font-mono); }
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.eyebrow--onDark { color: #59C9C4; }
+.eyebrow--center { text-align: center; }
+
+/* ===================================================================
+   BUTTONS
+   =================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 30px;
+  border-radius: var(--radius-s);
+  font-weight: 600;
+  font-size: 15px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform .15s var(--ease), background .15s var(--ease), border-color .15s var(--ease);
+}
+.btn--primary { background: var(--accent); color: #06120F; }
+.btn--primary:hover { background: #29BDB7; }
+.btn--primary:active { transform: translateY(1px); }
+.btn--ghost { background: transparent; color: var(--text); border-color: var(--border); }
+.btn--ghost:hover { border-color: var(--text-secondary); }
+.btn--small { padding: 10px 20px; font-size: 14px; }
+
+/* ===================================================================
+   SCROLL PROGRESS RAIL — persistent motif
+   =================================================================== */
+.progress-rail {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--border-soft);
+  z-index: 200;
+}
+.progress-rail__fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width .1s linear;
+}
+
+/* ===================================================================
+   NAV
+   =================================================================== */
+.nav {
+  position: fixed;
+  top: 2px; left: 0; right: 0;
+  z-index: 150;
+  background: linear-gradient(to bottom, rgba(10,12,16,0.85), rgba(10,12,16,0));
+  padding-bottom: 20px;
+}
+.nav__inner {
+  max-width: var(--container-w);
+  margin: 0 auto;
+  padding: 20px 28px 0;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.nav__logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 17px;
+}
+.nav__logo-mark {
+  width: 9px; height: 9px;
+  background: var(--accent);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.nav__label {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: var(--text-tertiary);
+  margin-right: auto;
+  text-transform: uppercase;
+}
+@media (max-width: 640px) {
+  .nav__label { display: none; }
+}
+
+/* ===================================================================
+   SECTION 1 — HERO
+   =================================================================== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0 24px;
+}
+.hero__map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: .55;
+}
+.hero__route {
+  fill: none;
+  stroke: var(--accent-line);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1400;
+  stroke-dashoffset: 1400;
+  animation: drawRoute 3.2s var(--ease-out) .3s forwards;
+}
+@keyframes drawRoute {
+  to { stroke-dashoffset: 0; }
+}
+.hero__city-dot { fill: var(--accent); opacity: 0; animation: dotIn .4s ease forwards; }
+.hero__city-dot:nth-of-type(1) { animation-delay: .4s; }
+.hero__city-dot:nth-of-type(2) { animation-delay: 1.4s; }
+.hero__city-dot:nth-of-type(3) { animation-delay: 2.3s; }
+.hero__city-dot:nth-of-type(4) { animation-delay: 3.2s; }
+@keyframes dotIn { to { opacity: 1; } }
+.hero__city-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  fill: var(--text-tertiary);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__route { animation: none; stroke-dashoffset: 0; }
+  .hero__city-dot { animation: none; opacity: 1; }
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 720px;
+}
+.hero__headline {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(44px, 8vw, 92px);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  margin-bottom: 22px;
+}
+.hero__sub {
+  font-size: clamp(16px, 2vw, 19px);
+  color: var(--text-secondary);
+  max-width: 480px;
+  margin: 0 auto 36px;
+}
+.hero__scrollcue {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+}
+.hero__scrollcue-line {
+  width: 1px; height: 34px;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+  animation: scrollcue 1.8s ease-in-out infinite;
+}
+@keyframes scrollcue {
+  0%, 100% { opacity: .3; transform: scaleY(.6); transform-origin: top; }
+  50% { opacity: 1; transform: scaleY(1); transform-origin: top; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__scrollcue-line { animation: none; opacity: .6; }
+}
+
+/* ===================================================================
+   SCROLLY — shared scaffolding for scroll-driven sections
+   The wrapper is tall; the inner .scrolly__stage sticks to the
+   viewport while progress (0→1) is derived from scroll position
+   in script.js and applied as CSS custom properties / classes.
+   =================================================================== */
+.scrolly {
+  position: relative;
+  height: 340vh;
+}
+.scrolly--delay { height: 300vh; }
+.scrolly--station { height: 300vh; }
+.scrolly__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0 24px;
+}
+.scrolly__kicker {
+  position: absolute;
+  top: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.scrolly__tag {
+  margin-top: 18px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--text-tertiary);
+  text-align: center;
+}
+
+/* --- Journey map (section 2) --- */
+.journey-map {
+  width: min(900px, 100%);
+  height: auto;
+  margin-top: 20px;
+}
+.journey-map__ghost {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 2;
+}
+.journey-map__path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1300;
+  stroke-dashoffset: 1300; /* set via JS to (1-progress)*length */
+}
+.journey-map__stop {
+  fill: var(--bg);
+  stroke: var(--text-tertiary);
+  stroke-width: 2;
+  transition: fill .3s var(--ease), stroke .3s var(--ease), r .3s var(--ease);
+}
+.journey-map__stop.is-active {
+  fill: var(--accent);
+  stroke: var(--accent);
+  r: 7;
+}
+.journey-map__train circle {
+  fill: var(--text);
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+.journey-panels {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  height: 150px;
+  margin-top: 8px;
+}
+.journey-panel {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  padding: 20px 22px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .35s var(--ease), transform .35s var(--ease);
+  pointer-events: none;
+}
+.journey-panel.is-active { opacity: 1; transform: translateY(0); }
+.journey-panel__city { font-family: var(--font-display); font-weight: 700; font-size: 15px; margin-bottom: 10px; }
+.journey-panel__row {
+  display: flex; justify-content: space-between;
+  font-family: var(--font-mono); font-size: 12.5px;
+  color: var(--text-secondary);
+  padding: 3px 0;
+}
+.journey-panel__row .is-ok { color: var(--safe); }
+
+/* --- Delay (section 3) --- */
+.delay-headline {
+  position: relative;
+  height: 3.2em;
+  text-align: center;
+  max-width: 620px;
+  margin-bottom: 40px;
+}
+.delay-headline__line {
+  position: absolute;
+  inset: 0;
+  left: 200px;
+  top: 100px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(26px, 4vw, 42px);
+  line-height: 1.15;
+  opacity: 0;
+  transition: opacity .5s var(--ease);
+}
+.delay-headline__line--a { opacity: 1; }
+.delay-headline.is-swapped .delay-headline__line--a { opacity: 0; }
+.delay-headline.is-swapped .delay-headline__line--b { opacity: 1; }
+
+.delay-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  padding: 36px 44px;
+  text-align: center;
+  min-width: 300px;
+}
+.delay-card__label { font-family: var(--font-mono); font-size: 12px; color: var(--text-tertiary); margin-bottom: 18px; }
+.delay-card__delta {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 64px;
+  color: var(--text);
+  margin-bottom: 18px;
+}
+.delay-card__delta span { font-size: 18px; font-weight: 500; color: var(--text-tertiary); margin-left: 6px; }
+.delay-card__status {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 12.5px; font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 7px 14px; border-radius: 20px;
+  margin-bottom: 20px;
+  transition: background .4s var(--ease), color .4s var(--ease);
+}
+.delay-card__status-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.delay-card__status[data-state="safe"] { background: var(--safe-bg); color: var(--safe); }
+.delay-card__status[data-state="tight"] { background: var(--tight-bg); color: var(--tight); }
+.delay-card__status[data-state="risk"] { background: var(--risk-bg); color: var(--risk); }
+.delay-card__meter { height: 5px; background: var(--border); border-radius: 6px; overflow: hidden; }
+.delay-card__meter-fill {
+  display: block; height: 100%; width: 100%;
+  background: var(--safe);
+  transition: width .4s var(--ease), background .4s var(--ease);
+}
+
+/* --- Station Mode (section 6) --- */
+.station-copy { text-align: center; max-width: 560px; margin-bottom: 30px; }
+.station-copy h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(24px, 3.4vw, 34px); line-height: 1.2; }
+.station-copy__line { margin-top: 14px; font-size: 15px; color: var(--text-secondary); font-style: italic; }
+.station-copy__tag {
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.03em;
+  color: var(--text-tertiary);
+}
+.station-map { width: min(320px, 80%); height: auto; }
+.station-map__path {
+  fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 420; stroke-dashoffset: 420; /* set via JS */
+}
+.station-map__you { fill: var(--text); stroke: var(--accent); stroke-width: 3; }
+.station-map__label { font-family: var(--font-mono); font-size: 10px; fill: var(--text-tertiary); letter-spacing: 0.08em; }
+.station-map__waypoint {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  fill: var(--text-tertiary);
+  opacity: 0;
+  transition: opacity .4s var(--ease), fill .4s var(--ease);
+}
+.station-map__waypoint.is-active { opacity: 1; fill: var(--accent); }
+.station-map__platform { fill: var(--bg-panel); stroke: var(--border); }
+.station-map__platform-label { font-family: var(--font-mono); font-size: 9px; fill: var(--text); text-anchor: middle; letter-spacing: 0.04em; }
+.station-legend {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em;
+  color: var(--text-tertiary); margin-top: 22px; text-transform: uppercase;
+}
+.station-walk {
+  font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.1em;
+  color: var(--text-secondary); margin-top: 10px;
+}
+#stationWalkNum { color: var(--accent); font-weight: 600; }
+.station-final {
+  font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.08em;
+  color: var(--safe); margin-top: 10px;
+  opacity: 0; transition: opacity .4s var(--ease);
+}
+.station-final.is-visible { opacity: 1; }
+
+/* ===================================================================
+   REVEAL — for non-scroll-scrubbed sections
+   =================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .7s var(--ease-out), transform .7s var(--ease-out);
+}
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+/* ===================================================================
+   SECTION 4 — CONNECTION GUARDIAN
+   =================================================================== */
+.guardian {
+  padding: 160px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border-top: 1px solid var(--border-soft);
+}
+.guardian__inner { display: flex; flex-direction: column; align-items: center; max-width: 640px; }
+.guardian__panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  padding: 30px 32px;
+  width: 320px;
+  text-align: left;
+  margin-bottom: 44px;
+  box-shadow: 0 40px 90px -30px rgba(0,0,0,0.55);
+}
+.guardian__panel-place { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; color: var(--text-tertiary); margin-bottom: 16px; text-transform: uppercase; }
+.guardian__panel-row { display: flex; justify-content: space-between; font-size: 14px; color: var(--text-secondary); padding: 8px 0; border-bottom: 1px solid var(--border-soft); }
+.guardian__panel-row:last-of-type { border-bottom: none; }
+.guardian__panel-status {
+  margin-top: 16px;
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.06em;
+  color: var(--risk); background: var(--risk-bg);
+  padding: 8px 12px; border-radius: var(--radius-s);
+}
+.guardian__panel-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.guardian__panel-tag { margin-top: 14px; font-family: var(--font-mono); font-size: 10.5px; color: var(--text-tertiary); }
+.guardian__headline { font-family: var(--font-display); font-weight: 700; font-size: clamp(26px, 3.6vw, 40px); line-height: 1.2; }
+
+/* ===================================================================
+   FEEDBACK PROMPT — lightweight, anonymous interest signal
+   Used after Connection Guardian and after Station Mode. No email,
+   no account — a single tap logs one aggregated, anonymous event.
+   =================================================================== */
+.feedback {
+  max-width: 420px;
+  margin: 56px auto 0;
+  padding: 26px 30px;
+  text-align: center;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+}
+.feedback__question { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 16px; }
+.feedback__options { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.feedback__options button {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  padding: 9px 16px;
+  border-radius: 30px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all .2s var(--ease);
+}
+.feedback__options button:hover { border-color: var(--accent); color: var(--text); }
+.feedback__options button.is-selected { background: var(--accent); border-color: var(--accent); color: #06120F; }
+.feedback__thanks { font-size: 13.5px; color: var(--accent); }
+.feedback[data-answered="true"] .feedback__options { display: none; }
+.feedback[data-answered="true"] .feedback__thanks { display: block; }
+
+/* Sits directly under the Station Mode scrolly stage, so pull it
+   up out of the section's default flow spacing. */
+.scrolly--station + .feedback { margin-top: 60px; margin-bottom: 100px; }
+
+/* ===================================================================
+   SECTION 5 — ENTER THE STATION
+   =================================================================== */
+.enter-station { padding: 100px 24px 140px; border-top: 1px solid var(--border-soft); }
+.enter-station__zoom { text-align: center; margin-bottom: 56px; transform: scale(.92); transition: transform .8s var(--ease-out), opacity .8s var(--ease-out); }
+.enter-station__zoom.is-visible { transform: scale(1); }
+.enter-station__title {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(38px, 7vw, 76px);
+  letter-spacing: -0.02em;
+}
+.board { max-width: 560px; margin: 0 auto; }
+.board__caption { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-tertiary); margin-bottom: 16px; }
+.board__list { border-top: 1px solid var(--border-soft); }
+.board__row {
+  display: grid;
+  grid-template-columns: 60px 90px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  font-size: 14px;
+}
+.board__row--active { background: var(--accent-dim); border-radius: var(--radius-s); }
+.board__row--active :last-child { color: var(--accent); }
+.board__row span:not(.mono) { color: var(--text); }
+.board__row .mono { color: var(--text-secondary); font-size: 13px; }
+
+/* ===================================================================
+   SECTION 7 — CONNECTION SAVED
+   =================================================================== */
+.saved { padding: 140px 24px; text-align: center; border-top: 1px solid var(--border-soft); }
+.saved__inner { max-width: 420px; margin: 0 auto; }
+.saved__timeline { text-align: left; margin-bottom: 34px; }
+.saved__timeline li {
+  display: flex; gap: 14px;
+  font-size: 14.5px; color: var(--text-secondary);
+  padding: 9px 0; border-bottom: 1px solid var(--border-soft);
+}
+.saved__timeline .mono { color: var(--text-tertiary); min-width: 48px; }
+.saved__banner {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--font-mono); font-weight: 600; font-size: 14px; letter-spacing: 0.06em;
+  color: var(--safe); background: var(--safe-bg);
+  padding: 12px 20px; border-radius: 30px;
+}
+
+/* ===================================================================
+   SECTION 8 — WHAT IS PATHEU
+   =================================================================== */
+.what { padding: 150px 24px; border-top: 1px solid var(--border-soft); }
+.what__inner { max-width: 720px; margin: 0 auto; text-align: center; }
+.what__headline { font-family: var(--font-display); font-weight: 800; font-size: clamp(30px, 4.4vw, 48px); margin-bottom: 20px; }
+.what__body { color: var(--text-secondary); font-size: 17px; max-width: 520px; margin: 0 auto 60px; }
+.what__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border-soft); border: 1px solid var(--border-soft); border-radius: var(--radius-m); overflow: hidden; }
+.what__col { background: var(--bg); padding: 34px 24px; }
+.what__col-index { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 10px; }
+.what__col p:last-child { font-size: 15px; color: var(--text-secondary); }
+@media (max-width: 700px) { .what__grid { grid-template-columns: 1fr; } }
+
+/* ===================================================================
+   SECTION 9 — FEATURES
+   =================================================================== */
+.features { padding: 140px 24px; border-top: 1px solid var(--border-soft); }
+.features__inner { max-width: 560px; margin: 0 auto; }
+.features__list, .features__future { display: flex; flex-direction: column; }
+.features__list li, .features__future li {
+  font-family: var(--font-display); font-weight: 600;
+  font-size: clamp(20px, 3vw, 28px);
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+.features__future li { color: var(--text-tertiary); font-weight: 500; }
+.features__divider {
+  display: flex; align-items: center; gap: 14px;
+  margin: 40px 0 6px;
+  font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.1em;
+  color: var(--text-tertiary); text-transform: uppercase;
+}
+.features__divider::after { content: ''; flex: 1; height: 1px; background: var(--border-soft); }
+
+/* ===================================================================
+   SECTION 9.5 — THE NAME
+   Deliberately brief — shorter than the product explanation above it.
+   =================================================================== */
+.name-story { padding: 90px 24px; border-top: 1px solid var(--border-soft); text-align: center; }
+.name-story__inner { max-width: 480px; margin: 0 auto; }
+.name-story__formula {
+  font-family: var(--font-mono);
+  font-size: clamp(24px, 4vw, 34px);
+  letter-spacing: 0.1em;
+  color: var(--text);
+  margin-bottom: 14px;
+}
+.name-story__formula span:first-child,
+.name-story__formula span:last-child { color: var(--accent); }
+.name-story__plus { color: var(--text-tertiary); margin: 0 10px; }
+.name-story__lead { font-size: 16px; color: var(--text-secondary); margin-bottom: 18px; }
+.name-story__sub { font-size: 13.5px; color: var(--text-tertiary); line-height: 1.7; }
+.name-story__sub em { color: var(--text-secondary); font-style: italic; }
+
+/* ===================================================================
+   SECTION 10 — ABOUT
+   =================================================================== */
+.about { padding: 140px 24px; border-top: 1px solid var(--border-soft); }
+.about__inner { max-width: 600px; margin: 0 auto; }
+.about__text { font-size: 19px; line-height: 1.65; color: var(--text); margin-bottom: 20px; }
+.about__text:last-child { color: var(--text-secondary); font-size: 17px; }
+
+/* ===================================================================
+   SECTION 11 — FINAL CTA (interest signal, not an email capture)
+   =================================================================== */
+.final-cta { padding: 160px 24px 140px; border-top: 1px solid var(--border-soft); text-align: center; }
+.final-cta__inner { max-width: 480px; margin: 0 auto; }
+.final-cta__headline { font-family: var(--font-display); font-weight: 800; font-size: clamp(28px, 4vw, 42px); margin-bottom: 16px; }
+.final-cta__sub { color: var(--text-secondary); font-size: 15.5px; margin-bottom: 40px; line-height: 1.6; }
+.final-cta__options { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.final-cta__options button.is-selected { background: var(--accent); border-color: var(--accent); color: #06120F; }
+.final-cta__thanks {
+  padding: 30px; background: var(--bg-panel); border: 1px solid var(--border);
+  border-radius: var(--radius-m); animation: revealIn .4s var(--ease-out) forwards;
+}
+@keyframes revealIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.final-cta__thanks-title { font-family: var(--font-display); font-weight: 700; font-size: 19px; margin-bottom: 8px; }
+.final-cta__thanks-sub { color: var(--text-secondary); font-size: 14.5px; }
+.final-cta__disclaimer { margin-top: 26px; font-size: 12px; color: var(--text-tertiary); }
+
+/* ===================================================================
+   PRIVACY PAGE — simple legal document layout
+   =================================================================== */
+.legal { padding: 160px 24px 120px; }
+.legal__inner { max-width: 640px; margin: 0 auto; }
+.legal__title { font-family: var(--font-display); font-weight: 800; font-size: clamp(28px, 4vw, 42px); margin-bottom: 20px; }
+.legal__intro { font-size: 16px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 50px; }
+.legal__section { margin-bottom: 40px; }
+.legal__section h2 { font-family: var(--font-display); font-weight: 700; font-size: 19px; margin-bottom: 14px; }
+.legal__section p { font-size: 15px; color: var(--text-secondary); line-height: 1.7; }
+.legal__section ul { padding-left: 20px; }
+.legal__section li {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 8px;
+  list-style: disc;
+}
+
+/* ===================================================================
+   FOOTER
+   =================================================================== */
+.footer {
+  padding: 50px 24px 40px;
+  text-align: center;
+  border-top: 1px solid var(--border-soft);
+}
+.footer__brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+.footer .nav__logo-mark { display: inline-block; }
+.footer p { font-size: 12.5px; color: var(--text-tertiary); max-width: 440px; margin: 0 auto 8px; }
+.footer__links { margin: 14px 0 10px; }
+.footer__links a {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+  border-bottom: 1px solid transparent;
+}
+.footer__links a:hover { border-bottom-color: var(--accent); }
+.footer__copy { opacity: .7; }
+
+/* ===================================================================
+   REDUCED MOTION — static, still fully readable fallback
+   =================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .enter-station__zoom { transform: none; }
+  .journey-panel, .delay-headline__line, .delay-card__status,
+  .delay-card__meter-fill, .journey-map__path, .station-map__path {
+    transition: none;
+  }
+}
+
+/* ===================================================================
+   RESPONSIVE
+   =================================================================== */
+@media (max-width: 720px) {
+  .scrolly, .scrolly--delay, .scrolly--station { height: 260vh; }
+  .guardian__panel { width: 100%; max-width: 320px; }
+  .board__row { grid-template-columns: 50px 70px 1fr auto; font-size: 13px; }
+}
