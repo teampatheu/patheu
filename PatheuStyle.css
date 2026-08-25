@@ -756,21 +756,21 @@ body {
   .guardian__panel { width: 100%; max-width: 320px; }
   .board__row { grid-template-columns: 50px 70px 1fr auto; font-size: 13px; }
 
-  /* Correzione layout titolo ritardo su smartphone */
+  /* Spostamento in alto della scritta ritardo su smartphone */
   .delay-headline {
-    height: 80px;          /* Dà spazio verticale al testo su più righe */
-    margin-bottom: 30px;    /* Stacca e spinge verso il basso la scheda +5 min */
+    height: 70px;
+    margin-top: -60px;     /* Solleva la scritta verso l'alto su mobile */
+    margin-bottom: 40px;   /* Mantiene lo spazio di separazione dalla scheda +5 min */
     width: 100%;
   }
 
   .delay-headline__line {
-    top: 0;                /* Posiziona il testo in cima alla sua area */
+    top: 0;
     left: 0;
     right: 0;
     bottom: auto;
     width: 100%;
-    font-size: 20px;       /* Mantiene la frase in 2 righe composte */
-    line-height: 1.3;
+    font-size: 21px;
+    line-height: 1.25;
   }
-
 }
