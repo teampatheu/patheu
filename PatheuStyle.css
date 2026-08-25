@@ -755,4 +755,9 @@ body {
   .scrolly, .scrolly--delay, .scrolly--station { height: 260vh; }
   .guardian__panel { width: 100%; max-width: 320px; }
   .board__row { grid-template-columns: 50px 70px 1fr auto; font-size: 13px; }
+  .delay-headline__line {
+     left: 0;
+     top: 0;
+  }   
+   
 }
